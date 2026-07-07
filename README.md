@@ -42,11 +42,20 @@ nix run .#edit    # open it in the Godot editor
 nix develop       # a shell with `godot4` on PATH
 ```
 
-`shop.tscn` is fully self-contained — every node, mesh, material and texture
-is embedded and editable; `textures_baked/` holds the processed textures as
-loose PNGs for reference. The scene is generated ("baked") from a private
-study project, so node names describe what things are (`Hikari*` nodes are
-the light sheets, `Void*` the matte planes).
+All the code is in loose files, so you can read the tricks without opening
+Godot at all:
+
+- **`shop.gd`** — the walk controller (the retail movement feel, obstacle
+  table included)
+- **`shaders/modulate2x_base.gdshader`** — the MODULATE2X ×2 base pass
+- **`shaders/hikari_ray.gdshader`** / **`hikari_ray_twosided.gdshader`** —
+  the additive sRGB-space ray compositors (D3D8 framebuffer math)
+- **`shaders/void_matte.gdshader`** — the black matte planes
+
+`shop.tscn` carries the nodes, materials and geometry (meshes/textures
+referenced from `meshes/` + `textures_baked/`). The scene is generated
+("baked") from a private study project, so node names describe what things
+are (`Hikari*` nodes are the light sheets, `Void*` the matte planes).
 
 ## License & credits
 
